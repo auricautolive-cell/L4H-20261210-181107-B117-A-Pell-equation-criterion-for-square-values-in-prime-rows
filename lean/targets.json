@@ -24,6 +24,30 @@
           "value": "它把 A320043 素数行的平方性归结为一个 Pell 方程，是反例、受限极小性以及 A277434 刻画的基础。\n\n对素数 $p$，行和为 $a(p-1)=p^2(p^2-1)/12$。由于 $p\\nmid 12$，该值为平方数当且仅当 $(p^2-1)/12$ 是平方数 $y^2$，即 $p^2-12y^2=1$，此时平方根为 $py$。"
         }
       },
+      "review": {
+        "boundary_cases": "$p=2,3$ are excluded ($a(1)=1$, $a(2)=6$ handled separately in the source).",
+        "correspondence": {
+          "conclusion": "$a(p-1)$ is a square iff there is an integer $y\\ge1$ with $p^2-12y^2=1$; in that case the nonnegative square root of $a(p-1)$ is $py$, i.e. $a(p-1)=(py)^2$.",
+          "correspondence": "Proposition 2 is formalized for every prime p ≥ 5 as `IsSquare (a320043 (p - 1)) ↔ ∃ y : ℤ, 1 ≤ y ∧ (p : ℤ) ^ 2 - 12 * y ^ 2 = 1`, with the Pell equation stated in ℤ, so there is no truncated subtraction, and p-1 is exact. The clause 'its nonnegative square root is py' is rendered as `(a320043 (p - 1) : ℤ) = ((p : ℤ) * y) ^ 2` for every such y. Since p*y ≥ 0, this is exactly the source claim. The hypotheses (p prime, p ≥ 5) match the source and are satisfiable (p = 7, y = 2).",
+          "definitions": "$a(n)=\\sum_{k=1}^{n}(n+1-k)^2k/\\gcd(n+1-k,k)^3$ (A320043), as in c1.",
+          "hypotheses": "$p$ prime, $p\\ge5$.",
+          "reviewer": "site-review-pg679h7bpC9DHh86Z_xEu_dMtshmx3XZB5c1yDqV9Yo",
+          "scope": "Original curated target direct-83dd25ddf86b7776a0b09872 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "With $a(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}$, let $p\\ge5$ be prime. Then $a(p-1)$ is a perfect square if and only if there is an integer $y\\ge1$ with $p^2-12y^2=1$. In that case $a(p-1)=(py)^2$, so its nonnegative square root is $py$."
+        },
+        "dependencies": "Prime-row identity $a(p-1)=p^2(p^2-1)/12$ (sums of first three powers, gcd 1 for prime rows); $p\\nmid 12$.",
+        "domains": "$p$ a natural prime; $y$ an integer.",
+        "evidence": {
+          "audit_sha256": "991f46e3187848b03e608b7cfc8a143ca207b70d5c23ec9f2234b65f1fd4b164",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15070d9de9b77506b95fffbef1ceb0691612f44d8d95f7d2ff030656e1d61d3b"
+        },
+        "nonvacuity": "$p=7$, $y=2$: $49-48=1$ and $a(6)=196=14^2$; $p=97$, $y=28$ gives $a(96)=2716^2$.",
+        "preparer": "site-publication-ea84efd89d76b54349c09f968f66ee247da03291",
+        "reviewer": "site-review-pg679h7bpC9DHh86Z_xEu_dMtshmx3XZB5c1yDqV9Yo",
+        "source_sha256": "a5f6cc7da082b8ad689e5774c99192a384eb2128da6d0aa156dd1f8b90bfb10f",
+        "target_digest": "a2ca1b6e1041e56ec6d15d732e3997220d884be2ed9760fcc2b75d08043d310a"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "ea84efd89d76b54349c09f968f66ee247da03291",
         "sha256": "a5f6cc7da082b8ad689e5774c99192a384eb2128da6d0aa156dd1f8b90bfb10f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a2ca1b6e1041e56ec6d15d732e3997220d884be2ed9760fcc2b75d08043d310a"
     }
   }

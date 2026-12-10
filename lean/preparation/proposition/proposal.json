@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "With $a(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}$, let $p\\ge5$ be prime. Then $a(p-1)$ is a perfect square if and only if there is an integer $y\\ge1$ with $p^2-12y^2=1$. In that case $a(p-1)=(py)^2$, so its nonnegative square root is $py$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- OEIS A320043, first FORMULA (note.tex, eq. (def)):\n-- a(n) = sum_{k=1}^{n} (n+1-k)^2 k / gcd(n+1-k,k)^3, n >= 1.\n-- Since 1 <= k <= n, the natural subtraction n+1-k is exact, and each\n-- quotient is exact (gcd(u,v)^3 divides u^2 v), as noted in the source.\ndef a320043 (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.Icc 1 n, (n + 1 - k) ^ 2 * k / (Nat.gcd (n + 1 - k) k) ^ 3\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → 5 ≤ p →\n    (IsSquare (a320043 (p - 1)) ↔\n      ∃ y : ℤ, 1 ≤ y ∧ (p : ℤ) ^ 2 - 12 * y ^ 2 = 1) ∧\n    (∀ y : ℤ, 1 ≤ y → (p : ℤ) ^ 2 - 12 * y ^ 2 = 1 →\n      (a320043 (p - 1) : ℤ) = ((p : ℤ) * y) ^ 2)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ea84efd89d76b54349c09f968f66ee247da03291",
+  "reading": {
+    "en": {
+      "contribution": "For prime $p$ the row sum is $a(p-1)=p^2(p^2-1)/12$. Since $p\\nmid 12$, this is a square exactly when $(p^2-1)/12$ is a square $y^2$, i.e. $p^2-12y^2=1$, and then the square root is $py$.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang (this note).",
+      "motivation": "It reduces squareness of prime rows of A320043 to a Pell equation, which is the basis for the counterexample, the restricted minimality and the A277434 characterization.",
+      "statement": "With $a(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}$, let $p\\ge5$ be prime. Then $a(p-1)$ is a perfect square if and only if there is an integer $y\\ge1$ with $p^2-12y^2=1$. In that case $a(p-1)=(py)^2$, so its nonnegative square root is $py$.",
+      "title": "A Pell-equation criterion for square values in prime rows"
+    },
+    "zh": {
+      "contribution": "对素数 $p$，行和为 $a(p-1)=p^2(p^2-1)/12$。由于 $p\\nmid 12$，该值为平方数当且仅当 $(p^2-1)/12$ 是平方数 $y^2$，即 $p^2-12y^2=1$，此时平方根为 $py$。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang（本文）证明。",
+      "motivation": "它把 A320043 素数行的平方性归结为一个 Pell 方程，是反例、受限极小性以及 A277434 刻画的基础。",
+      "statement": "设 $a(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}$，$p\\ge5$ 为素数。则 $a(p-1)$ 是完全平方数当且仅当存在整数 $y\\ge1$ 使 $p^2-12y^2=1$。此时 $a(p-1)=(py)^2$，即其非负平方根为 $py$。",
+      "title": "素数行取平方值的 Pell 方程判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-181107-B117-A-Pell-equation-criterion-for-square-values-in-prime-rows",
+  "review_scope": {
+    "boundary_cases": "$p=2,3$ are excluded ($a(1)=1$, $a(2)=6$ handled separately in the source).",
+    "correspondence": {
+      "conclusion": "$a(p-1)$ is a square iff there is an integer $y\\ge1$ with $p^2-12y^2=1$; in that case the nonnegative square root of $a(p-1)$ is $py$, i.e. $a(p-1)=(py)^2$.",
+      "correspondence": "Proposition 2 is formalized for every prime p ≥ 5 as `IsSquare (a320043 (p - 1)) ↔ ∃ y : ℤ, 1 ≤ y ∧ (p : ℤ) ^ 2 - 12 * y ^ 2 = 1`, with the Pell equation stated in ℤ, so there is no truncated subtraction, and p-1 is exact. The clause 'its nonnegative square root is py' is rendered as `(a320043 (p - 1) : ℤ) = ((p : ℤ) * y) ^ 2` for every such y. Since p*y ≥ 0, this is exactly the source claim. The hypotheses (p prime, p ≥ 5) match the source and are satisfiable (p = 7, y = 2).",
+      "definitions": "$a(n)=\\sum_{k=1}^{n}(n+1-k)^2k/\\gcd(n+1-k,k)^3$ (A320043), as in c1.",
+      "hypotheses": "$p$ prime, $p\\ge5$.",
+      "reviewer": "site-review-pg679h7bpC9DHh86Z_xEu_dMtshmx3XZB5c1yDqV9Yo",
+      "scope": "Original curated target direct-83dd25ddf86b7776a0b09872 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "With $a(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}$, let $p\\ge5$ be prime. Then $a(p-1)$ is a perfect square if and only if there is an integer $y\\ge1$ with $p^2-12y^2=1$. In that case $a(p-1)=(py)^2$, so its nonnegative square root is $py$."
+    },
+    "dependencies": "Prime-row identity $a(p-1)=p^2(p^2-1)/12$ (sums of first three powers, gcd 1 for prime rows); $p\\nmid 12$.",
+    "domains": "$p$ a natural prime; $y$ an integer.",
+    "nonvacuity": "$p=7$, $y=2$: $49-48=1$ and $a(6)=196=14^2$; $p=97$, $y=28$ gives $a(96)=2716^2$.",
+    "preparer": "site-publication-ea84efd89d76b54349c09f968f66ee247da03291",
+    "reviewer": "site-review-pg679h7bpC9DHh86Z_xEu_dMtshmx3XZB5c1yDqV9Yo",
+    "source_sha256": "a5f6cc7da082b8ad689e5774c99192a384eb2128da6d0aa156dd1f8b90bfb10f",
+    "target_digest": "a2ca1b6e1041e56ec6d15d732e3997220d884be2ed9760fcc2b75d08043d310a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 122–124",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (this note).",
+    "revision": "ea84efd89d76b54349c09f968f66ee247da03291",
+    "sha256": "a5f6cc7da082b8ad689e5774c99192a384eb2128da6d0aa156dd1f8b90bfb10f"
+  },
+  "source_digest": "a5f6cc7da082b8ad689e5774c99192a384eb2128da6d0aa156dd1f8b90bfb10f",
+  "sources": {
+    "README.md": {
+      "sha256": "a5f6cc7da082b8ad689e5774c99192a384eb2128da6d0aa156dd1f8b90bfb10f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- OEIS A320043, first FORMULA (note.tex, eq. (def)):\n-- a(n) = sum_{k=1}^{n} (n+1-k)^2 k / gcd(n+1-k,k)^3, n >= 1.\n-- Since 1 <= k <= n, the natural subtraction n+1-k is exact, and each\n-- quotient is exact (gcd(u,v)^3 divides u^2 v), as noted in the source.\ndef a320043 (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.Icc 1 n, (n + 1 - k) ^ 2 * k / (Nat.gcd (n + 1 - k) k) ^ 3\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → 5 ≤ p →\n    (IsSquare (a320043 (p - 1)) ↔\n      ∃ y : ℤ, 1 ≤ y ∧ (p : ℤ) ^ 2 - 12 * y ^ 2 = 1) ∧\n    (∀ y : ℤ, 1 ≤ y → (p : ℤ) ^ 2 - 12 * y ^ 2 = 1 →\n      (a320043 (p - 1) : ℤ) = ((p : ℤ) * y) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "a2ca1b6e1041e56ec6d15d732e3997220d884be2ed9760fcc2b75d08043d310a"
+  },
+  "target_id": "proposition"
+}
