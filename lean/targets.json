@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-181107-B117-A-Pell-equation-criterion-for-square-values-in-prime-rows",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "With $a(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}$, let $p\\ge5$ be prime. Then $a(p-1)$ is a perfect square if and only if there is an integer $y\\ge1$ with $p^2-12y^2=1$. In that case $a(p-1)=(py)^2$, so its nonnegative square root is $py$.",
+          "title": "A Pell-equation criterion for square values in prime rows",
+          "value": "It reduces squareness of prime rows of A320043 to a Pell equation, which is the basis for the counterexample, the restricted minimality and the A277434 characterization.\n\nFor prime $p$ the row sum is $a(p-1)=p^2(p^2-1)/12$. Since $p\\nmid 12$, this is a square exactly when $(p^2-1)/12$ is a square $y^2$, i.e. $p^2-12y^2=1$, and then the square root is $py$."
+        },
+        "zh": {
+          "statement": "设 $a(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}$，$p\\ge5$ 为素数。则 $a(p-1)$ 是完全平方数当且仅当存在整数 $y\\ge1$ 使 $p^2-12y^2=1$。此时 $a(p-1)=(py)^2$，即其非负平方根为 $py$。",
+          "title": "素数行取平方值的 Pell 方程判据",
+          "value": "它把 A320043 素数行的平方性归结为一个 Pell 方程，是反例、受限极小性以及 A277434 刻画的基础。\n\n对素数 $p$，行和为 $a(p-1)=p^2(p^2-1)/12$。由于 $p\\nmid 12$，该值为平方数当且仅当 $(p^2-1)/12$ 是平方数 $y^2$，即 $p^2-12y^2=1$，此时平方根为 $py$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 122–124",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (this note).",
+        "revision": "ea84efd89d76b54349c09f968f66ee247da03291",
+        "sha256": "a5f6cc7da082b8ad689e5774c99192a384eb2128da6d0aa156dd1f8b90bfb10f"
+      },
+      "state": "preparing",
+      "target_digest": "a2ca1b6e1041e56ec6d15d732e3997220d884be2ed9760fcc2b75d08043d310a"
+    }
+  }
 }
